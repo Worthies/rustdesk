@@ -20,6 +20,10 @@ path = "src/naming.rs"
 name = "service"
 path = "src/service.rs"
 
+[[bin]]
+name = "desktop-ws"
+path = "src/ws_server.rs"
+
 [features]
 inline = []
 cli = []
@@ -45,6 +49,11 @@ screencapturekit = ["cpal/screencapturekit"]
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
+warp = "0.3"
+tokio = { version = "1.36", features = ["rt-multi-thread", "macros", "time"] }
+tokio-tungstenite = "0.20"
+futures = "0.3"
+image = "0.24"
 async-trait = "0.1"
 scrap = { path = "libs/scrap", features = ["wayland"] }
 hbb_common = { path = "libs/hbb_common" }
